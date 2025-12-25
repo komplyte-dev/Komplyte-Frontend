@@ -12,7 +12,7 @@ const navItems = [
 
 export default function Navbar() {
   return (
-    <header className="sticky top-0 z-30 bg-[#E8EAD8] backdrop-blur border-b">
+    <header className="sticky top-0 z-30 bg-[#F8F7F3] backdrop-blur border-b">
       <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
         <Link to="/" className="text-xl font-semibold tracking-[0.25em] uppercase">
           Komplyte

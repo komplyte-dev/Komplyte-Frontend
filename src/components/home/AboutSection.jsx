@@ -52,7 +52,7 @@ const AboutSection = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[#ECE8D9] py-16 sm:py-20 lg:py-24 overflow-hidden"
+      className="relative bg-[#F8F7F3] py-16 sm:py-20 lg:py-24 overflow-hidden"
     >
       <div className="relative max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         {/* Subtle top divider */}

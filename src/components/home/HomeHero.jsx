@@ -11,6 +11,7 @@ const HomeHero = () => {
     backgroundWord: false,
   });
 
+  
   const [wordIndex, setWordIndex] = useState(0); // split-word animation
 
   useEffect(() => {
@@ -45,7 +46,7 @@ const HomeHero = () => {
   const bgWord = "KOMPLYTE";
 
   return (
-    <section className="relative min-h-[90vh] bg-[#E8EAD8] overflow-hidden pb-12 sm:pb-20">
+    <section className="relative min-h-[90vh] bg-[#F8F7F3] overflow-hidden pb-12 sm:pb-20">
       {/* BACKGROUND KOMPLYTE LETTER BY LETTER */}
       <div className="pointer-events-none select-none absolute inset-x-0 bottom-[-2rem] flex justify-center">
         <h2 className="pointer-events-none hero-bg-word absolute inset-x- bottom-[6vw] flex justify-center text-[16vw] font-black uppercase leading-none text-[#b0c59a]">
@@ -168,8 +169,8 @@ const HomeHero = () => {
                       className="
               w-[230px] h-[340px] 
               sm:w-[260px] sm:h-[380px] 
-              md:w-[310px] md:h-[460px] 
-              lg:w-[350px] lg:h-[520px] 
+              md:w-[350px] md:h-[460px] 
+              lg:w-[380px] lg:h-[520px] 
               object-cover
               transition-transform duration-500
               group-hover:scale-[1.05]

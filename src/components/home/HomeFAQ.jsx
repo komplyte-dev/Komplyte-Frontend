@@ -120,7 +120,7 @@ const HomeFAQ = () => {
   return (
     <section
       id="faq"
-      className="relative bg-[#F6F3EB] py-16 sm:py-20"
+      className="relative bg-[#F8F7F3] py-16 sm:py-20"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}

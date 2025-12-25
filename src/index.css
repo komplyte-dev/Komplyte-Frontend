@@ -128,3 +128,15 @@ html, body {
 .loader-fade-out {
   animation: loaderFadeOut 0.8s ease-out forwards;
 }
+@keyframes carousel {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-carousel {
+  animation: carousel 40s linear infinite;
+}
