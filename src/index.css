@@ -21,6 +21,7 @@ html {
 /* Hide scrollbar for IE + old browsers */
 html, body {
   -ms-overflow-style: none;
+  @apply font-body text-komplyte-primary bg-white;
 }
 
 /* ---- Custom hero animations & helpers ---- */

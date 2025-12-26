@@ -452,6 +452,218 @@
 //   );
 // }
 
+// import React, { useEffect, useRef, useState } from "react";
+// import { useNavigate } from "react-router-dom";
+
+// const products = [
+//   {
+//     id: 1,
+//     name: "Instant Kombucha Powder Smart-mix (Original)- 3 Billion CFU",
+//     price: "₹1,350",
+//     tag: "Best for Everyday Balance",
+//     desc: "The perfect way to enjoy the gut-loving benefits of kombucha without brewing.",
+//     image: "src/assets/first.webp",
+//   },
+//   {
+//     id: 2,
+//     name: "Instant Kombucha Powder Smart-mix (Mix Berry)- 3 Billion CFU",
+//     price: "₹1,350",
+//     tag: "PM Routine Hero",
+//     desc: "Real fruit extracts with probiotics and antioxidants.",
+//     image: "src/assets/2nd.webp",
+//   },
+//   {
+//     id: 3,
+//     name: "Instant Kombucha Powder Smart-mix (Peach)- 3 Billion CFU",
+//     price: "₹1,350",
+//     tag: "On-the-Go Energy",
+//     desc: "Instant peach kombucha with gut-friendly probiotics.",
+//     image: "src/assets/3rd.webp",
+//   },
+//   {
+//     id: 4,
+//     name: "Instant Kefir Powder Smart Mix (Spice Punch)",
+//     price: "₹1,800",
+//     tag: "High Potency",
+//     desc: "Powerful kefir + whey blend for digestion.",
+//     image: "src/assets/4th.webp",
+//   },
+//   {
+//     id: 5,
+//     name: "Instant Kefir Powder Smart Mix (Spice Punch)",
+//     price: "₹1,800",
+//     tag: "High Potency",
+//     desc: "Powerful kefir + whey blend for digestion.",
+//     image: "src/assets/4th.webp",
+//   },
+// ];
+
+// export default function ProductsShowcase() {
+//   const navigate = useNavigate();
+
+//   // snap index (target)
+//   const [index, setIndex] = useState(0);
+//   const [isHovered, setIsHovered] = useState(false);
+
+//   // smooth animated index (float)
+//   const [animatedIndex, setAnimatedIndex] = useState(0);
+
+//   const autoplayRef = useRef(null);
+//   const dragStart = useRef(null);
+
+//   const total = products.length;
+//   const mod = (n) => (n + total) % total;
+
+//   /* ============ SMOOTH GLIDE ENGINE (NO SNAP) ============ */
+//   useEffect(() => {
+//     let raf;
+//     const animate = () => {
+//       setAnimatedIndex((prev) => {
+//         const diff = index - prev;
+//         if (Math.abs(diff) < 0.0005) return index;
+
+//         // 🔥 glide speed (tune if needed)
+//         return prev + diff * 0.04;
+//       });
+//       raf = requestAnimationFrame(animate);
+//     };
+//     animate();
+//     return () => cancelAnimationFrame(raf);
+//   }, [index]);
+
+//   /* ============ AUTOPLAY ============ */
+//   useEffect(() => {
+//     // clear any running autoplay
+//     if (autoplayRef.current) {
+//       clearInterval(autoplayRef.current);
+//     }
+
+//     // start autoplay ONLY if not hovered
+//     if (!isHovered) {
+//       autoplayRef.current = setInterval(() => {
+//         setIndex((i) => i + 1);
+//       }, 3000);
+//     }
+
+//     return () => {
+//       if (autoplayRef.current) {
+//         clearInterval(autoplayRef.current);
+//       }
+//     };
+//   }, [isHovered]);
+
+//   const baseIndex = Math.round(animatedIndex);
+//   const floatOffset = animatedIndex - baseIndex;
+
+//   return (
+//     <section className="bg-[#F8F7F3] py-28 overflow-hidden">
+//       {/* Heading */}
+//       <div className="max-w-7xl mx-auto px-6 mb-14">
+//         <p className="text-sm tracking-[0.25em] uppercase text-[#1E3A3A]/70">
+//           Featured Blends
+//         </p>
+//         <h2 className="mt-3 text-3xl md:text-4xl font-bold text-[#020617]">
+//           Find the blend your <span className="text-[#b0c59a]">gut</span> will
+//           love
+//         </h2>
+//       </div>
+
+//       {/* Carousel */}
+//       <div className="relative h-[500px] flex items-center justify-center">
+//         {[-3, -2, -1, 0, 1, 2, 3].map((offset) => {
+//           const realOffset = offset - floatOffset;
+//           const item = products[mod(baseIndex + offset)];
+
+//           const isCenter = Math.abs(realOffset) < 0.25;
+//           const translateY = isCenter ? 0 : 30;
+//           const distance = Math.abs(realOffset);
+//           const opacity =
+//             distance > 3 ? 0 : 1 - Math.max(0, (distance - 2) * 0.8);
+//           const scale = isCenter ? 1 : 0.82 - Math.min(distance * 0.03, 0.08);
+
+//           return (
+//             <div
+//               key={item.id + offset}
+//               className="absolute"
+//               style={{
+//                 transform: `
+//           translateX(${realOffset * 300}px)
+//           translateY(${translateY}px)
+//           scale(${scale})
+//         `,
+//                 opacity,
+//                 zIndex: isCenter ? 30 : 20 - Math.abs(offset),
+//                 transition: "opacity 600ms ease, transform 0ms",
+//               }}
+//             >
+//               {/* CARD */}
+//               <div
+//                 className="relative w-[350px] h-[520px] rounded-[2.5rem] overflow-hidden group"
+//                 onMouseEnter={() => setIsHovered(true)}
+//                 onMouseLeave={() => setIsHovered(false)}
+//               >
+//                 {/* IMAGE */}
+//                 <img
+//                   src={item.image}
+//                   alt={item.name}
+//                   className="
+//                     absolute inset-0 w-full h-full object-cover
+//                     transition-transform duration-[1400ms] ease-out
+//                     group-hover:scale-[1.08]
+//                   "
+//                 />
+
+//                 {/* CONTENT */}
+//                 <div
+//                   className="
+//                     absolute bottom-0 left-0 right-0
+//                     p-7
+//                     translate-y-8 opacity-0
+//                     group-hover:translate-y-0
+//                     group-hover:opacity-100
+//                     transition-all duration-700 ease-out
+//                     bg-gradient-to-t from-black/40 to-transparent
+//                   "
+//                 >
+//                   <span className="inline-block text-xs px-3 py-1 rounded-full bg-white/80 text-[#020617] font-medium">
+//                     {item.tag}
+//                   </span>
+
+//                   <h3 className="mt-2 text-white font-semibold text-xl leading-snug">
+//                     {item.name}
+//                   </h3>
+
+//                   <p className="mt-2 text-sm text-white/80 line-clamp-3">
+//                     {item.desc}
+//                   </p>
+
+//                   <div className="mt-4 flex justify-between items-center">
+//                     <span className="text-white font-semibold">
+//                       {item.price}
+//                     </span>
+//                     <button
+//                       onClick={() => navigate("/shop")}
+//                       className="
+//                         text-xs
+//                         bg-white text-black
+//                         px-4 py-2 rounded-full
+//                         hover:bg-[#b0c59a]
+//                         transition-colors
+//                       "
+//                     >
+//                       View →
+//                     </button>
+//                   </div>
+//                 </div>
+//               </div>
+//             </div>
+//           );
+//         })}
+//       </div>
+//     </section>
+//   );
+// }
+
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -501,12 +713,9 @@ const products = [
 export default function ProductsShowcase() {
   const navigate = useNavigate();
 
-  // snap index (target)
   const [index, setIndex] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
-
-  // smooth animated index (float)
   const [animatedIndex, setAnimatedIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
 
   const autoplayRef = useRef(null);
   const dragStart = useRef(null);
@@ -514,15 +723,12 @@ export default function ProductsShowcase() {
   const total = products.length;
   const mod = (n) => (n + total) % total;
 
-  /* ============ SMOOTH GLIDE ENGINE (NO SNAP) ============ */
   useEffect(() => {
     let raf;
     const animate = () => {
       setAnimatedIndex((prev) => {
         const diff = index - prev;
         if (Math.abs(diff) < 0.0005) return index;
-
-        // 🔥 glide speed (tune if needed)
         return prev + diff * 0.04;
       });
       raf = requestAnimationFrame(animate);
@@ -531,40 +737,28 @@ export default function ProductsShowcase() {
     return () => cancelAnimationFrame(raf);
   }, [index]);
 
-  /* ============ AUTOPLAY ============ */
   useEffect(() => {
-    // clear any running autoplay
-    if (autoplayRef.current) {
-      clearInterval(autoplayRef.current);
-    }
-
-    // start autoplay ONLY if not hovered
+    if (autoplayRef.current) clearInterval(autoplayRef.current);
     if (!isHovered) {
       autoplayRef.current = setInterval(() => {
         setIndex((i) => i + 1);
       }, 3000);
     }
-
-    return () => {
-      if (autoplayRef.current) {
-        clearInterval(autoplayRef.current);
-      }
-    };
+    return () => clearInterval(autoplayRef.current);
   }, [isHovered]);
 
   const baseIndex = Math.round(animatedIndex);
   const floatOffset = animatedIndex - baseIndex;
 
   return (
-    <section className="bg-[#F8F7F3] py-28 overflow-hidden">
+    <section className="bg-white py-28 overflow-hidden">
       {/* Heading */}
       <div className="max-w-7xl mx-auto px-6 mb-14">
-        <p className="text-sm tracking-[0.25em] uppercase text-[#1E3A3A]/70">
+        <p className="font-body text-sm tracking-[0.25em] uppercase text-komplyte-primary/70">
           Featured Blends
         </p>
-        <h2 className="mt-3 text-3xl md:text-4xl font-bold text-[#020617]">
-          Find the blend your <span className="text-[#b0c59a]">gut</span> will
-          love
+        <h2 className="font-brand mt-3 text-3xl md:text-4xl text-komplyte-primary">
+          Find the blend your <span className="text-komplyte-secondary">gut</span> will love
         </h2>
       </div>
 
@@ -577,8 +771,7 @@ export default function ProductsShowcase() {
           const isCenter = Math.abs(realOffset) < 0.25;
           const translateY = isCenter ? 0 : 30;
           const distance = Math.abs(realOffset);
-          const opacity =
-            distance > 3 ? 0 : 1 - Math.max(0, (distance - 2) * 0.8);
+          const opacity = distance > 3 ? 0 : 1 - Math.max(0, (distance - 2) * 0.8);
           const scale = isCenter ? 1 : 0.82 - Math.min(distance * 0.03, 0.08);
 
           return (
@@ -596,40 +789,23 @@ export default function ProductsShowcase() {
                 transition: "opacity 600ms ease, transform 0ms",
               }}
             >
-              {/* CARD */}
               <div
                 className="relative w-[350px] h-[520px] rounded-[2.5rem] overflow-hidden group"
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
               >
-                {/* IMAGE */}
                 <img
                   src={item.image}
                   alt={item.name}
-                  className="
-                    absolute inset-0 w-full h-full object-cover
-                    transition-transform duration-[1400ms] ease-out
-                    group-hover:scale-[1.08]
-                  "
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.08]"
                 />
 
-                {/* CONTENT */}
-                <div
-                  className="
-                    absolute bottom-0 left-0 right-0
-                    p-7
-                    translate-y-8 opacity-0
-                    group-hover:translate-y-0
-                    group-hover:opacity-100
-                    transition-all duration-700 ease-out
-                    bg-gradient-to-t from-black/40 to-transparent
-                  "
-                >
-                  <span className="inline-block text-xs px-3 py-1 rounded-full bg-white/80 text-[#020617] font-medium">
+                <div className="absolute bottom-0 left-0 right-0 p-7 translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700 ease-out bg-gradient-to-t from-black/40 to-transparent">
+                  <span className="inline-block text-xs px-3 py-1 rounded-full bg-white/80 text-komplyte-primary font-medium">
                     {item.tag}
                   </span>
 
-                  <h3 className="mt-2 text-white font-semibold text-xl leading-snug">
+                  <h3 className="mt-2 text-white font-brand text-xl leading-snug">
                     {item.name}
                   </h3>
 
@@ -638,23 +814,17 @@ export default function ProductsShowcase() {
                   </p>
 
                   <div className="mt-4 flex justify-between items-center">
-                    <span className="text-white font-semibold">
-                      {item.price}
-                    </span>
+                    <span className="text-white font-semibold">{item.price}</span>
                     <button
                       onClick={() => navigate("/shop")}
-                      className="
-                        text-xs
-                        bg-white text-black
-                        px-4 py-2 rounded-full
-                        hover:bg-[#b0c59a]
-                        transition-colors
-                      "
+                      className="font-body text-xs uppercase bg-komplyte-primary text-komplyte-secondary px-4 py-2 rounded-full hover:bg-komplyte-secondary hover:text-komplyte-primary transition-colors"
                     >
                       View →
                     </button>
                   </div>
+
                 </div>
+
               </div>
             </div>
           );
